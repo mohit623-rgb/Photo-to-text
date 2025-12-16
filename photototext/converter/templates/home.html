@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Photo to Text Converter</title>
+    <style>
+        body{
+           body {
+              background-color: #f5f7fa; /* soft light gray-blue */
+              color: #222;
+            font-family: 'Poppins', sans-serif;
+}
+
+        }
+        
+        /* Reset some default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #222;
+  padding: 15px 50px;
+  color: white;
+}
+
+/* Logo styling */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.logo span {
+  color: #00bcd4;
+}
+
+/* Navigation links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #00bcd4;
+}
+
+/* Button styling */
+.btn {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background-color: #0097a7;
+}
+#main{
+    height:200px;
+    width:100%;
+    padding-left:400px;
+    margin-top:100px;
+   
+}
+#footer{
+    height:77px;
+    width:100%;
+    background-color: #222;
+    margin-top:245px;
+}
+
+    .error {
+            color: red;
+        }
+    pre {
+            text-align: left;
+            background: #fff;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            margin-top: 10px;
+        }
+     
+
+
+    </style>
+
+
+</head>
+<body>
+      <nav class="navbar">
+    <div class="logo">Photo<span>Text</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Upload</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="btn">Login</button>
+  </nav>
+ 
+
+    <div id="main">
+      <h1> Photo to Text Converter in python </h1> 
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="image" accept="image/*" required><br>
+        <br>
+        
+        
+        <button type="submit">Extract Text</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if text and text.strip %}
+        <h2>📜 Extracted Text:</h2>
+        <pre>{{ text }}</pre>
+    {% endif %}
+</div>
+</body>
+</html>
